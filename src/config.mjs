@@ -16,8 +16,7 @@ export async function readConfig(env) {
 		);
 	}
 
-	// A fork can fake commit authors, and pull_request_target gives it a write token.
-	// head.repo is null when the fork was deleted.
+	// Commit authors can be faked, so a fork could assign other people.
 	if (pull.head.repo?.full_name !== pull.base.repo.full_name) {
 		throw new Error("Pull requests from forks are not supported.");
 	}
