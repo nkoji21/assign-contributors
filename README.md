@@ -28,7 +28,6 @@ concurrency:
 
 jobs:
   assign:
-    # Skip pull requests from forks.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-slim
     timeout-minutes: 3
