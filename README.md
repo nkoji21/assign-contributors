@@ -1,6 +1,7 @@
 # Assign Contributors
 
 [![Release](https://img.shields.io/github/v/release/nkoji21/assign-contributors)](https://github.com/nkoji21/assign-contributors/releases)
+[![Marketplace](https://img.shields.io/badge/marketplace-Assign%20Contributors-blue)](https://github.com/marketplace/actions/assign-contributors)
 
 ![Three commits by alice, bob, and carol. Each line goes from a commit to its author in the Assignees list.](.github/thumbnail.png)
 
