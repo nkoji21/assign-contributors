@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { text } from "node:stream/consumers";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 
@@ -38,7 +39,7 @@ async function runAction(t, handler, headRepo = "octo/repo") {
 
 	const metadata = await readFile(new URL("action.yml", root), "utf8");
 	const main = metadata.match(/^ {2}main: (.+)$/m)[1];
-	const child = spawn(process.execPath, [new URL(main, root).pathname], {
+	const child = spawn(process.execPath, [fileURLToPath(new URL(main, root))], {
 		cwd: directory,
 		env: {
 			INPUT_TOKEN: "secret",
