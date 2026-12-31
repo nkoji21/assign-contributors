@@ -1,0 +1,13 @@
+name: Assign Contributors
+description: Assign a pull request to everyone who wrote a commit in it
+author: nkoji21
+inputs:
+  token:
+    description: GitHub token. It needs the "pull-requests write" permission.
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: src/index.mjs
+branding:
+  icon: users
+  color: blue
