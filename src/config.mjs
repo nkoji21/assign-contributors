@@ -8,11 +8,17 @@ export async function readConfig(env) {
 		await readFile(required(env, "GITHUB_EVENT_PATH"), "utf8"),
 	);
 
-	const pullNumber = event.pull_request?.number;
+	const pull = event.pull_request;
+	const pullNumber = pull?.number;
 	if (!Number.isInteger(pullNumber)) {
 		throw new Error(
 			"This event has no pull request. Use the pull_request event.",
 		);
+	}
+
+	// Commit authors can be faked, so a fork could assign other people.
+	if (pull.head.repo?.full_name !== pull.base.repo.full_name) {
+		throw new Error("Pull requests from forks are not supported.");
 	}
 
 	return { token, apiUrl, repository, pullNumber };

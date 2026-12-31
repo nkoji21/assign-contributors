@@ -10,7 +10,7 @@ import { test } from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-async function runAction(t, handler) {
+async function runAction(t, handler, headRepo = "octo/repo") {
 	const requests = [];
 	const server = createServer(async (request, response) => {
 		const body = await text(request);
@@ -27,7 +27,14 @@ async function runAction(t, handler) {
 	const directory = await mkdtemp(join(tmpdir(), "assign-contributors-"));
 	t.after(() => rm(directory, { recursive: true }));
 	const eventPath = join(directory, "event.json");
-	await writeFile(eventPath, JSON.stringify({ pull_request: { number: 7 } }));
+	const event = {
+		pull_request: {
+			number: 7,
+			head: { repo: { full_name: headRepo } },
+			base: { repo: { full_name: "octo/repo" } },
+		},
+	};
+	await writeFile(eventPath, JSON.stringify(event));
 
 	const metadata = await readFile(new URL("action.yml", root), "utf8");
 	const main = metadata.match(/^ {2}main: (.+)$/m)[1];
@@ -89,4 +96,12 @@ test("fails the job when GitHub returns an error", async (t) => {
 		/^::error::GitHub API error: .* 403 \(Forbidden\)/,
 	);
 	assert.doesNotMatch(result.stdout + result.stderr, /secret/);
+});
+
+test("does not call GitHub for a pull request from a fork", async (t) => {
+	const result = await runAction(t, () => ({ json: {} }), "someone/repo");
+
+	assert.equal(result.exitCode, 1);
+	assert.match(result.stdout, /^::error::.*forks are not supported/);
+	assert.deepEqual(result.requests, []);
 });
