@@ -19,7 +19,7 @@ export function createPullRequestClient({
 				Accept: "application/vnd.github+json",
 				Authorization: `Bearer ${token}`,
 				"User-Agent": "assign-contributors",
-				"X-GitHub-Api-Version": "2022-11-28",
+				"X-GitHub-Api-Version": "2026-03-10",
 				...(body && { "Content-Type": "application/json" }),
 			},
 			body: body && JSON.stringify(body),
