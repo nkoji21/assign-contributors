@@ -34,7 +34,7 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: nkoji21/assign-contributors@7098023849f1a9a0d20b8eca8b6554dc6f723cb3 # v1.0.0
+      - uses: nkoji21/assign-contributors@9266e7414ab778f5f05c96acdf719fd90cf890e7 # v1.0.1
 ```
 
 The long value is the commit SHA of the [release](https://github.com/nkoji21/assign-contributors/releases). A SHA always points to the same code.
