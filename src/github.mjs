@@ -24,6 +24,14 @@ export function createPullRequestClient({
 			},
 			body: body && JSON.stringify(body),
 			signal: AbortSignal.timeout(TIMEOUT_MS),
+		}).catch((error) => {
+			const reason = error.cause?.code ?? error.cause?.message ?? error.message;
+			throw new Error(
+				`GitHub API error: ${method} ${path} failed (${reason}).`,
+				{
+					cause: error,
+				},
+			);
 		});
 		if (!response.ok) {
 			throw new Error(await describeFailure(method, path, response));

@@ -103,3 +103,31 @@ test("handles an error that is not JSON", async (t) => {
 		/returned 502 \(Bad Gateway\)\.$/,
 	);
 });
+
+for (const { name, error, reason } of [
+	{
+		name: "a connection error",
+		error: new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } }),
+		reason: "ECONNREFUSED",
+	},
+	{
+		name: "a connection error without a code",
+		error: new TypeError("fetch failed", { cause: new Error("bad port") }),
+		reason: "bad port",
+	},
+	{
+		name: "a timeout",
+		error: new DOMException("The operation timed out", "TimeoutError"),
+		reason: "The operation timed out",
+	},
+]) {
+	test(`shows the request and the reason for ${name}`, async (t) => {
+		const { client } = setup(t, () => {
+			throw error;
+		});
+		await assert.rejects(client.addAssignees(["bob"]), {
+			message: `GitHub API error: POST /issues/7/assignees failed (${reason}).`,
+			cause: error,
+		});
+	});
+}
