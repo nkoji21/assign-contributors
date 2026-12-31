@@ -69,7 +69,7 @@ async function describeFailure(method, path, response) {
 	const reason = body?.message ?? response.statusText;
 	const hint =
 		response.status === 403
-			? ' Check that the job has "pull-requests: write". Pull requests from forks are not supported.'
+			? ' Check that the job has "pull-requests: write".'
 			: "";
 	return `GitHub API error: ${method} ${path} returned ${response.status} (${reason}).${hint}`;
 }
